@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.key
+*.pem
+.tmp/
+dist/
+coverage/
+*.log
+*.db
+*.db-shm
+*.db-wal

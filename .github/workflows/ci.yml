@@ -1,0 +1,65 @@
+# 课程 CI：每次 push / PR 自动跑三道闸，红绿直接出现在 GitHub。
+# 来源：课程包 templates/ci.yml.example；pnpm 版本对齐本地 12.31.0。
+#
+# 三道闸是三个 job（GitHub 的 status check 按 job 算，不是按 step）：
+#   gate   开工门禁：本轮 GWT 没经学生批准，或有代码却零批准 → 红
+#   plan   PRD ↔ 整体迭代计划一致性
+#   verify 类型检查 + lint + 全部测试（12 条 @ac 验收 + 3 条单元）
+#
+# main 分支保护需勾选 gate / plan / verify 三个 status check。
+
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate check
+        run: node tools/gate-check.mjs
+
+  plan:
+    name: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan check
+        run: node tools/plan-check.mjs
+
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
+        run: pnpm verify

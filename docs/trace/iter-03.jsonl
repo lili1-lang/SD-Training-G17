@@ -1,0 +1,12 @@
+{"t":"2026-12-28T01:20:04.142Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"red","waived":0,"h":"a6a073337ea5d90e"}
+{"t":"2026-12-28T01:20:08.476Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"red","waived":0,"h":"b07a6db681087ebc"}
+{"t":"2026-12-28T01:20:13.788Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"5f5dd627b02edef0"}
+{"t":"2026-12-28T01:20:18.753Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"be1c2f0241a7cfbd"}
+{"t":"2026-12-28T01:21:03.416Z","iter":3,"who":"human","kind":"instruction","text":"刘青青核对第 3 轮闸门 A 区并授权签字，确认管理员审批与越权隔离判据","h":"59303b08b9a5564f"}
+{"t":"2026-12-28T01:21:03.509Z","iter":3,"who":"agent","kind":"correction","text":"拒绝借用时仅改状态不释放库存会让 AC-2.3 变红，改为在事务内条件更新 available + 1","h":"028989fc1ecbe5f3"}
+{"t":"2026-12-28T01:21:03.599Z","iter":3,"who":"system","kind":"verify","cmd":"pnpm verify","result":"green","h":"d580be0cbab653b9"}
+{"t":"2026-12-28T01:25:24.983Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"8f7c19b2dfb50384"}
+{"t":"2026-12-28T01:45:02.290Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"03c4b69621ccbee7"}
+{"t":"2026-12-28T01:48:46.196Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"57e417b938ca4220"}
+{"t":"2026-12-28T01:51:42.152Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"7687b70d1a0a6b88"}
+{"t":"2026-12-28T01:55:38.916Z","iter":3,"who":"system","kind":"verify","cmd":"ac-coverage --iter 3","result":"green","waived":0,"h":"31c5dcb6e8af0565"}
