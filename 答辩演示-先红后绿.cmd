@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 cd /d "%~dp0"
 echo.
 echo ==========================================
@@ -25,14 +26,14 @@ echo  (src removed = initial commit d7c98bd)
 echo ------------------------------------------
 if exist src_bak ren src_bak src
 ren src src_bak
-pnpm vitest run %TESTFILE%
+call pnpm vitest run %TESTFILE%
 ren src_bak src
 
 echo.
 echo ------------------------------------------
 echo  STEP 2 : CURRENT IMPLEMENTATION (GREEN)
 echo ------------------------------------------
-pnpm vitest run %TESTFILE%
+call pnpm vitest run %TESTFILE%
 echo.
 echo ------------------------------------------
 echo  Done. Implementation restored.
