@@ -1,6 +1,6 @@
 # 迭代 5 · 红证据与反向验证
 
-> 红证据：在 `src/` 业务用例尚未实现（仅保留 DataSource 与实体骨架）时运行 `vitest run` 的真实失败输出原文；
+> 红证据：回到实现前提交 `d7c98bd`（尚无 `src/`）时运行 `vitest run` 的真实失败输出原文；
 > 绿证据：实现落盘后 `pnpm verify` 的真实输出原文；变异：按本轮闸门 A3 改一行后重跑的失败原文，随后已恢复。
 
 ## 红证据（原文）
@@ -8,7 +8,17 @@
 ### AC-3.1
 
 ```text
-(未匹配)
+FAIL  tests/iter-05.test.ts [ tests/iter-05.test.ts ]
+Error: Cannot find module '../src/app' imported from <repo>/tests/iter-05.test.ts
+ ❯ tests/iter-05.test.ts:2:1
+      1| import { beforeEach, afterEach, describe, expect, it } from 'vitest';
+      2| import { createApp } from '../src/app';
+       | ^
+      3|
+      4| type App = Awaited<ReturnType<typeof createApp>>;
+
+ Test Files  1 failed (1)
+      Tests  no tests
 ```
 
 <!-- ev AC-3.1 red 2026-12-28T09:18 -->
@@ -16,7 +26,17 @@
 ### AC-3.2
 
 ```text
-(未匹配)
+FAIL  tests/iter-05.test.ts [ tests/iter-05.test.ts ]
+Error: Cannot find module '../src/app' imported from <repo>/tests/iter-05.test.ts
+ ❯ tests/iter-05.test.ts:2:1
+      1| import { beforeEach, afterEach, describe, expect, it } from 'vitest';
+      2| import { createApp } from '../src/app';
+       | ^
+      3|
+      4| type App = Awaited<ReturnType<typeof createApp>>;
+
+ Test Files  1 failed (1)
+      Tests  no tests
 ```
 
 <!-- ev AC-3.2 red 2026-12-28T09:18 -->
@@ -24,7 +44,17 @@
 ### AC-3.3
 
 ```text
-(未匹配)
+FAIL  tests/iter-05.test.ts [ tests/iter-05.test.ts ]
+Error: Cannot find module '../src/app' imported from <repo>/tests/iter-05.test.ts
+ ❯ tests/iter-05.test.ts:2:1
+      1| import { beforeEach, afterEach, describe, expect, it } from 'vitest';
+      2| import { createApp } from '../src/app';
+       | ^
+      3|
+      4| type App = Awaited<ReturnType<typeof createApp>>;
+
+ Test Files  1 failed (1)
+      Tests  no tests
 ```
 
 <!-- ev AC-3.3 red 2026-12-28T09:18 -->
