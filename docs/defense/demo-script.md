@@ -36,6 +36,23 @@
 - AC-4.3：临时文件库以 2026-12-28 建库借期 1 天，关闭后以 2026-12-30 重开 → `overdue=true`，状态与库存不变。
 - 最后跑 `pnpm verify`（`check` → `lint` → `test`，15 个测试全绿）与 `node tools/ac-coverage.mjs --iter 6`。
 
+## 现场「先红后绿」一键演示
+
+老师随机抽一条 AC 时，双击仓库根目录的 **`答辩演示-先红后绿.cmd`**，按提示输入轮次 `1/2/3/4`（分别对应 `iter-02/03/05/06`）：
+
+1. 脚本先把 `src/` 临时移走（等价于回到实现前提交 `d7c98bd`，该提交尚无 `src/`），跑对应测试 → **红**（`Cannot find module '../src/app'`，1 failed）
+2. 自动恢复 `src/`，再跑同一条测试 → **绿**（3 passed）
+3. 结束后实现代码已完整恢复，工作区不留改动
+
+手动等价命令（以 `iter-02` 为例）：
+
+```
+ren src src_bak
+pnpm vitest run tests/iter-02.test.ts
+ren src_bak src
+pnpm vitest run tests/iter-02.test.ts
+```
+
 ## 现场被问到时的兜底
 
 - 「红→绿怎么证？」：打开 `docs/iter-NN/evidence.md`，有未实现时的真实失败输出原文与变异失败原文。
