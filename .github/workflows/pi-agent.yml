@@ -1,12 +1,11 @@
 # Pi Agent —— GitHub Action 独立模板（项目级，与本机 Pi 安装无关）
 #
-# 启用步骤：
-#   1. 复制本文件到目标仓库的 .github/workflows/pi-agent.yml
-#   2. 把下面 if 中的 YOUR_GITHUB_USERNAME 改成允许触发的 GitHub 用户名（可加多个）
-#   3. 把 model 的 YOUR_MODEL_ID 改成实际模型 id
-#   4. 在仓库 Settings → Secrets and variables → Actions 里添加两个 secret：
+# 启用步骤（当前为手动触发模板，未配置 Secrets 前不自动运行，避免 Actions 红叉）：
+#   1. 把 model 的 YOUR_MODEL_ID 改成实际模型 id
+#   2. 在仓库 Settings → Secrets and variables → Actions 里添加两个 secret：
 #        API_KEY      = 模型服务商的 API key
 #        API_BASE_URL = OpenAI 兼容端点地址，如 https://api.xxx.com/v1
+#   3. 把下面的 on: workflow_dispatch 改回 issue_comment + pull_request 触发
 #
 # 安全默认值：只有指定用户能用 /pi 评论触发；不自动审查 fork 的 PR。
 # update_comment: true —— 每次运行更新同一条评论，不刷屏。
@@ -18,10 +17,7 @@
 name: Pi Agent
 
 on:
-  issue_comment:
-    types: [created]
-  pull_request:
-    types: [opened, synchronize] # 不想每次 push 重审可改为 [opened]
+  workflow_dispatch: # 模板待填 model 与 Secrets 后改为自动触发
 
 permissions:
   contents: write
@@ -34,7 +30,7 @@ jobs:
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false) ||
       (github.event_name == 'issue_comment' &&
        startsWith(github.event.comment.body, '/pi ') &&
-       (github.actor == 'YOUR_GITHUB_USERNAME' || github.actor == github.repository_owner))
+       (github.actor == 'lili1-lang' || github.actor == github.repository_owner))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
